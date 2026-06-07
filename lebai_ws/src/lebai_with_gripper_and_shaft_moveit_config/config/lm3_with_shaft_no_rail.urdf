@@ -1,0 +1,452 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="lm3_with_shaft">
+
+  <!-- ==================== World Frame ==================== -->
+  <link name="world" />
+
+  <!-- ==================== LM3 Arm with Gripper ==================== -->
+  <joint name="world_to_arm" type="fixed">
+    <parent link="world" />
+    <child link="base_link" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+  </joint>
+
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/lm3/visual/base_link.stl" />
+      </geometry>
+      <material name="white">
+        <color rgba="0.86 0.85 0.81 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/lm3/collision/base_link.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="link_1">
+    <visual>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/lm3/visual/link1.stl" />
+      </geometry>
+      <material name="white">
+        <color rgba="0.86 0.85 0.81 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/lm3/collision/link1.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 -0.011 -0.015" />
+      <mass value="2.147" />
+      <inertia ixx="0.0082391363" ixy="0" ixz="0" iyy="0.0076087775" iyz="0.00032383729" izz="0.0032573589" />
+    </inertial>
+  </link>
+  <link name="link_2">
+    <visual>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/lm3/visual/link2.stl" />
+      </geometry>
+      <material name="white">
+        <color rgba="0.86 0.85 0.81 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/lm3/collision/link2.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="-0.134 0.0 0.094" />
+      <mass value="1.972" />
+      <inertia ixx="0.0017128976" ixy="0.0" ixz="0.000073751933" iyy="0.033612233" iyz="0.0" izz="0.03384798" />
+    </inertial>
+  </link>
+  <link name="link_3">
+    <visual>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/lm3/visual/link3.stl" />
+      </geometry>
+      <material name="white">
+        <color rgba="0.86 0.85 0.81 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/lm3/collision/link3.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="-0.102 0.0 0.019" />
+      <mass value="1.668" />
+      <inertia ixx="0.0017092842" ixy="0.0" ixz="-0.002750573" iyy="0.022563964" iyz="0.0" izz="0.022383877" />
+    </inertial>
+  </link>
+  <link name="link_4">
+    <visual>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/lm3/visual/link4.stl" />
+      </geometry>
+      <material name="white">
+        <color rgba="0.86 0.85 0.81 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/lm3/collision/link4.stl" />
+      </geometry>
+    </collision>
+    <!-- PLACEHOLDER_CONTINUE -->
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.011 -0.039" />
+      <mass value="0.969" />
+      <inertia ixx="0.0018744072" ixy="0.0" ixz="0.0" iyy="0.0017809517" iyz="-0.00040039676" izz="0.00079617326" />
+    </inertial>
+  </link>
+  <link name="link_5">
+    <visual>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/lm3/visual/link5.stl" />
+      </geometry>
+      <material name="white">
+        <color rgba="0.86 0.85 0.81 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/lm3/collision/link5.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 -0.011 -0.039" />
+      <mass value="0.969" />
+      <inertia ixx="0.0018744072" ixy="0.0" ixz="0.0" iyy="0.0017809517" iyz="0.00040039676" izz="0.00079617326" />
+    </inertial>
+  </link>
+  <link name="link_6">
+    <visual>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/lm3/visual/link6.stl" />
+      </geometry>
+      <material name="white">
+        <color rgba="0.86 0.85 0.81 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/lm3/collision/link6.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 -0.049" />
+      <mass value="0.584" />
+      <inertia ixx="0.00050434988" ixy="0.0" ixz="0.0" iyy="0.0005155908" iyz="0.0" izz="0.0004119313" />
+    </inertial>
+  </link>
+  <link name="base">
+    <visual>
+      <geometry><box size="0.001 0.001 0.001" /></geometry>
+      <material name="invisible"><color rgba="0 0 0 0" /></material>
+    </visual>
+    <collision><geometry><box size="0.001 0.001 0.001" /></geometry></collision>
+  </link>
+  <link name="tool0">
+    <visual>
+      <geometry><box size="0.001 0.001 0.001" /></geometry>
+      <material name="invisible"><color rgba="0 0 0 0" /></material>
+    </visual>
+    <collision><geometry><box size="0.001 0.001 0.001" /></geometry></collision>
+  </link>
+    <!-- PLACEHOLDER_JOINTS -->
+
+  <joint name="joint_1" type="revolute">
+    <parent link="base_link" /><child link="link_1" />
+    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.21583" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-6.28" upper="6.28" velocity="3.14" />
+  </joint>
+  <joint name="joint_2" type="revolute">
+    <parent link="link_1" /><child link="link_2" />
+    <origin rpy="1.570796327 0 0" xyz="0.0 0.0 0.0" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-6.28" upper="6.28" velocity="3.14" />
+  </joint>
+  <joint name="joint_3" type="revolute">
+    <parent link="link_2" /><child link="link_3" />
+    <origin rpy="0 0 0" xyz="-0.28 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-6.28" upper="6.28" velocity="3.14" />
+  </joint>
+  <joint name="joint_4" type="revolute">
+    <parent link="link_3" /><child link="link_4" />
+    <origin rpy="0 0 0" xyz="-0.26 0.0 0.12063" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-6.28" upper="6.28" velocity="3.14" />
+  </joint>
+  <joint name="joint_5" type="revolute">
+    <parent link="link_4" /><child link="link_5" />
+    <origin rpy="1.570796327 0 0" xyz="0 -0.09833 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="5.5" lower="-6.28" upper="6.28" velocity="3.14" />
+  </joint>
+  <joint name="joint_6" type="revolute">
+    <parent link="link_5" /><child link="link_6" />
+    <origin rpy="-1.570796327 0 0" xyz="0 0.08343 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="4.6" lower="-6.28" upper="6.28" velocity="3.14" />
+  </joint>
+  <joint name="joint_6-tool0" type="fixed">
+    <parent link="link_6" /><child link="tool0" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+  </joint>
+  <joint name="base_link-base" type="fixed">
+    <parent link="base_link" /><child link="base" />
+    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+  </joint>
+    <!-- PLACEHOLDER_GRIPPER -->
+
+  <!-- Gripper -->
+  <link name="gripper_base_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/gripper/visual/gripper_base.dae" />
+      </geometry>
+      <material name="white"><color rgba="0.86 0.85 0.81 1.0" /></material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/gripper/collision/gripper_base.dae" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="gripper_r_link1">
+    <visual>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/gripper/visual/gripper_link1.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/gripper/collision/gripper_link1.dae" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="gripper_r_link2">
+    <visual>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/gripper/visual/gripper_link2.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/gripper/collision/gripper_link2.dae" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="gripper_r_link_finger">
+    <visual>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/gripper/visual/gripper_link_finger.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/gripper/collision/gripper_link_finger.dae" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="gripper_l_link1">
+    <visual>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/gripper/visual/gripper_link1.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/gripper/collision/gripper_link1.dae" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="gripper_l_link2">
+    <visual>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/gripper/visual/gripper_link2.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/gripper/collision/gripper_link2.dae" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="gripper_l_link_finger">
+    <visual>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/gripper/visual/gripper_link_finger.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://lebai_lm3_support/meshes/gripper/collision/gripper_link_finger.dae" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="gripper_tip" />
+
+  <joint name="gripper_r_joint1" type="revolute">
+    <parent link="gripper_base_link" /><child link="gripper_r_link1" />
+    <origin rpy="1.570796327 0.0 3.141592653589793" xyz="0.025 0.0 0.0856" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="0" upper="1.1" velocity="1" />
+  </joint>
+  <joint name="gripper_r_joint2" type="revolute">
+    <parent link="gripper_base_link" /><child link="gripper_r_link2" />
+    <origin rpy="1.570796327 0 0" xyz="0.0115 0.0 0.1056" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-10.0" upper="10.0" velocity="1" />
+    <mimic joint="gripper_r_joint1" multiplier="-1" offset="0" />
+  </joint>
+  <joint name="gripper_r_joint_finger" type="revolute">
+    <parent link="gripper_r_link2" /><child link="gripper_r_link_finger" />
+    <origin rpy="3.141592653589793 0 3.141592653589793" xyz="0.0 0.053 0.0" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-10" upper="10" velocity="1" />
+    <mimic joint="gripper_r_joint1" multiplier="-1" offset="0" />
+  </joint>
+  <joint name="gripper_l_joint1" type="revolute">
+    <parent link="gripper_base_link" /><child link="gripper_l_link1" />
+    <origin rpy="1.570796327 0.0 0.0" xyz="-0.025 0.0 0.0856" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-10.0" upper="10.0" velocity="1" />
+    <mimic joint="gripper_r_joint1" multiplier="1" offset="0" />
+  </joint>
+  <joint name="gripper_l_joint2" type="revolute">
+    <parent link="gripper_base_link" /><child link="gripper_l_link2" />
+    <origin rpy="1.570796327 0 3.141592653589793" xyz="-0.0115 0.0 0.1056" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-10.0" upper="10.0" velocity="1" />
+    <mimic joint="gripper_r_joint1" multiplier="-1" offset="0" />
+  </joint>
+  <joint name="gripper_l_joint_finger" type="revolute">
+    <parent link="gripper_l_link2" /><child link="gripper_l_link_finger" />
+    <origin rpy="3.141592653589793 0 3.141592653589793" xyz="0.0 0.053 0.0" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-10" upper="10" velocity="1" />
+    <mimic joint="gripper_r_joint1" multiplier="-1" offset="0" />
+  </joint>
+  <joint name="gripper_joint_tip" type="fixed">
+    <parent link="gripper_l_link_finger" /><child link="gripper_tip" />
+    <origin rpy="0.0 0.0 0.0" xyz="0.0115 0.0 0.0" />
+  </joint>
+  <joint name="fixed_gripper" type="fixed">
+    <parent link="tool0" /><child link="gripper_base_link" />
+  </joint>
+
+  <!-- ==================== Shaft ==================== -->
+  <joint name="world_to_shaft" type="fixed">
+    <parent link="world" />
+    <child link="shaft_base_link" />
+    <origin rpy="0 0 -1.5708" xyz="0 0.4 0" />
+  </joint>
+
+  <link name="shaft_base_link">
+    <inertial>
+      <origin xyz="-2.12E-08 0.048212 0.043784" rpy="0 0 0" />
+      <mass value="107.39" />
+      <inertia ixx="6.9348" ixy="-2.3541E-08" ixz="9.1524E-08"
+               iyy="1.221" iyz="0.21307" izz="7.81" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://shaft_v1/meshes/shaft_base_link.STL" />
+      </geometry>
+      <material name="shaft_grey">
+        <color rgba="0.52941 0.54902 0.54902 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://shaft_v1/meshes/shaft_base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="shaft_Link1">
+    <inertial>
+      <origin xyz="-8.0694E-06 -0.6755 -2.4826E-05" rpy="0 0 0" />
+      <mass value="1.4808" />
+      <inertia ixx="0.04816" ixy="6.813E-08" ixz="-1.044E-07"
+               iyy="0.00026623" iyz="-2.7226E-08" izz="0.048159" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://shaft_v1/meshes/shaft_Link1.STL" />
+      </geometry>
+      <material name="shaft_silver">
+        <color rgba="0.64706 0.61961 0.58824 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://shaft_v1/meshes/shaft_Link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="shaft_joint1" type="fixed">
+    <origin xyz="0 0.984 0.175" rpy="0 0 0" />
+    <parent link="shaft_base_link" />
+    <child link="shaft_Link1" />
+  </joint>
+
+  <!-- ros2_control: Fake System（无导轨版本）-->
+  <ros2_control name="FakeSystem" type="system">
+    <hardware>
+      <plugin>mock_components/GenericSystem</plugin>
+    </hardware>
+    <joint name="joint_1">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint_2">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint_3">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint_4">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint_5">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint_6">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="gripper_r_joint1">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+</robot>

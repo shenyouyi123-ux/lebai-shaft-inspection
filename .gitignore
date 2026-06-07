@@ -1,0 +1,53 @@
+# ROS2 编译产物
+build/
+install/
+log/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 大数据 / 训练副产物（开源不含）
+*.bag
+*.bag.gz
+**/cube_training_data/
+**/gauge_training_data/
+**/inspection_training_data/
+**/runs/
+**/inspection_data/
+# 训练实验中只保留 inspection_3class，其它实验目录忽略
+gemini_depth_ws/runs_detect/cube_v*/
+gemini_depth_ws/runs_detect/*from_scratch*/
+
+# 标定中间产物（保留 result.yaml / T.npy；其它原始照片不传）
+calibration/**/photos/
+calibration/**/detected/
+calibration/**/pymycobot/
+
+# YOLO 自动下载的预训练权重（已收录在 models/ 下）
+/yolov8n.pt
+gemini_depth_ws/yolov8n.pt
+
+# 临时 / 截图
+/tmp/
+**/captured_photo*.png
+**/test_detection.png
+**/aruco_detection_result.png

@@ -1,0 +1,27 @@
+temperature_serial_node:
+  ros__parameters:
+    serial_port: /dev/ttyUSB0
+    baud_rate: 115200
+    simulate: true
+    simulate_base_temp: 24.1
+    simulate_noise: 0.05
+    read_interval_sec: 1.0
+
+gauge_photo_trigger:
+  ros__parameters:
+    image_topic: /camera/color/image_raw
+    save_directory: ~/inspection_data/images
+    device_id: shaft_demo_001
+    image_format: png
+
+temperature_inspection_logger:
+  ros__parameters:
+    output_directory: ~/inspection_data/logs
+    output_filename: temperature_inspection.jsonl
+    device_id: shaft_demo_001
+    device_name: 轴系实验台
+    point_name: left_bearing_top
+    wait_duration_sec: 15.0
+    stable_window_sec: 5.0
+    sample_rate_hz: 1.0
+    temperature_topic: /probe_temperature

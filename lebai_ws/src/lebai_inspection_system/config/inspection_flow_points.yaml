@@ -1,0 +1,48 @@
+# 巡检流程点位配置 - 轴系实验台 (ArUco ID 0)
+# 关节角度通过真机示教模式录入
+
+device_id: "shaft_system_001"
+aruco_trigger_id: 0
+
+home_joints: [-2.4251, -1.1204, 0.3462, -0.9880, -1.4844, 3.6787]
+
+waypoints:
+  - name: wp01_gauge_photo
+    joints: [-2.9985, -1.5889, 1.2085, -1.1525, -1.5443, 3.1905]
+    wait_detection:
+      class: "gauge"
+      min_confidence: 0.8
+      timeout_sec: 10.0
+    action: "photo_capture"
+
+  - name: wp02_probe_observe
+    joints: [-4.6759, -1.3271, 1.2082, -1.4405, -1.6354, 3.1066]
+    wait_detection:
+      class: "probe"
+      min_confidence: 0.3
+      timeout_sec: 10.0
+    action: "open_gripper"
+
+  - name: wp03_probe_grasp
+    joints: [-4.6994, -0.9285, 1.1242, -1.7489, -1.6233, 3.0911]
+    action: "close_gripper"
+
+  - name: wp04_above_bearing
+    joints: [-3.9383, -1.5452, 1.3311, -1.3979, -1.5393, 2.2924]
+
+  - name: wp05_place_sensor
+    joints: [-3.7179, -1.1758, 1.0910, -1.5705, -1.5479, 2.5159]
+    action: "temperature_record"
+    action_params:
+      pause_sec: 10.0
+
+  - name: wp06_lift_up
+    joints: [-3.9391, -1.6236, 1.0915, -1.1896, -1.5164, 2.2709]
+
+  - name: wp07_return_probe
+    joints: [-4.6994, -0.9285, 1.1242, -1.7489, -1.6233, 3.0911]
+    action: "open_gripper"
+
+  - name: wp08_above_probe_close
+    joints: [-4.6759, -1.3271, 1.2082, -1.4405, -1.6354, 3.1066]
+    action: "close_gripper"
